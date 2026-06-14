@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b7a2ts0q50kf7"]
+
+[ext_resource type="Script" uid="uid://ct68d3loah3vj" path="res://Scripts/Classes/TextResetForObjectsError.gd" id="1_20b80"]
+[ext_resource type="StyleBox" uid="uid://dym50k6bgpd2" path="res://Resources/UI/TabSelected.tres" id="1_tbet2"]
+
+[node name="SceneMissingError" type="Window" unique_id=1817585674]
+oversampling_override = 1.0
+title = "Scene Missing Error"
+position = Vector2i(0, 36)
+size = Vector2i(325, 130)
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("1_20b80")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1727399444]
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_tbet2")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1697368082]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer" unique_id=1823534005]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/ScrollContainer" unique_id=359303469]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2069060753]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Couldn't export the following object: 
+{OBJECT_NAME}
+Your main scene ({OBJECT_FILE}) was not found, make sure to put the scene inside the object folder or use the scene path if it's from the game itself."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1193431000]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "OK"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/ScrollContainer/VBoxContainer/Button" to="." method="hide"]

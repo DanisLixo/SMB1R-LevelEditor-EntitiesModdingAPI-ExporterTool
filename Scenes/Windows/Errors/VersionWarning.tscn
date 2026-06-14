@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://baliekbp7u44h"]
+
+[ext_resource type="StyleBox" uid="uid://comkghpj0djcl" path="res://Resources/UI/Panel.tres" id="1_pn1tt"]
+
+[node name="SourceWarning" type="Window" unique_id=1101552769]
+oversampling_override = 1.0
+title = "Source Version Warning"
+position = Vector2i(0, 36)
+size = Vector2i(406, 116)
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+content_scale_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=581538074]
+self_modulate = Color(1, 1, 0, 1)
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_pn1tt")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1144372912]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=373016262]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2061299905]
+layout_mode = 2
+text = "Warning: The selected folder is not for the current version of SMB1R. Bugs may occure when exporting objects to use in-game."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2032264305]
+layout_mode = 2
+text = "OK"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="hide"]

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c8g55e0506b3j"]
+
+[ext_resource type="Script" uid="uid://d0mkr0c6ga1va" path="res://Scripts/UI/ModTool/resizeable_text_edit.gd" id="1"]
+[ext_resource type="Script" uid="uid://itwpownujndt" path="res://Scripts/UI/ModTool/input_string.gd" id="2"]
+
+[sub_resource type="DPITexture" id="DPITexture_iwyc7"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ffdd65\" d=\"M8 2a1 1 0 0 0-.85.484l-6 10A1 1 0 0 0 2 14h12a1 1 0 0 0 .857-1.514l-6-10a1 1 0 0 0-.85-.484zM7 5h2v5H7zm0 6h2v2H7z\"/></svg>
+"
+saturation = 2.0
+color_map = {
+Color(1, 0.37254903, 0.37254903, 1): Color(1, 0.47, 0.42, 1),
+Color(0.37254903, 1, 0.5921569, 1): Color(0.45, 0.95, 0.5, 1),
+Color(1, 0.8666667, 0.39607844, 1): Color(0.83, 0.78, 0.62, 1)
+}
+
+[node name="InputStringMultiline" type="HBoxContainer" unique_id=2035250980]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+script = ExtResource("2")
+
+[node name="Label" type="Label" parent="." unique_id=1487875260]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 5
+text = " (optional)"
+clip_text = true
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1393824438]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ErrorIcon" type="TextureRect" parent="Margin" unique_id=1943048747]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 0
+texture = SubResource("DPITexture_iwyc7")
+stretch_mode = 6
+
+[node name="VSplit" type="VSplitContainer" parent="." unique_id=877622492]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1")
+
+[node name="Input" type="TextEdit" parent="VSplit" unique_id=906296994]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+wrap_mode = 1
+
+[connection signal="text_changed" from="VSplit/Input" to="." method="_on_Mutiline_Input_text_changed"]

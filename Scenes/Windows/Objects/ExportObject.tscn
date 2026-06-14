@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://j7j5tp2shhcb"]
+
+[ext_resource type="FontFile" uid="uid://cltssxd7tprye" path="res://Assets/Sprites/UI/ComicSans.ttf" id="1_pw5qn"]
+[ext_resource type="Script" uid="uid://douan7cia4bpi" path="res://Scripts/Classes/ObjectRelated/Windows/ExportObject.gd" id="2_abg5u"]
+[ext_resource type="StyleBox" uid="uid://comkghpj0djcl" path="res://Resources/UI/Panel.tres" id="3_yk657"]
+
+[sub_resource type="Theme" id="Theme_koy5b"]
+default_font = ExtResource("1_pw5qn")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_abg5u"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+color = Color(1, 1, 1, 1)
+
+[node name="ExportObject" type="Window" unique_id=1229058102]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(512, 512)
+theme = SubResource("Theme_koy5b")
+script = ExtResource("2_abg5u")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2002300592]
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("3_yk657")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=158395571]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer" unique_id=1451094153]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DirectoryList" type="VBoxContainer" parent="PanelContainer/MarginContainer/ScrollContainer" unique_id=659596565]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Objects" type="Label" parent="PanelContainer/MarginContainer/ScrollContainer/DirectoryList" unique_id=1740747656]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Select an Object to export..."
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/ScrollContainer/DirectoryList/Objects" unique_id=186875622]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_abg5u")
+
+[node name="NoObjectsFound" type="Label" parent="PanelContainer/MarginContainer/ScrollContainer/DirectoryList" unique_id=231806250]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "No objects found."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="close_requested" from="." to="." method="hide"]

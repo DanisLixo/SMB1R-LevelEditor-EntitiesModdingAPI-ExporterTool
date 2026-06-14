@@ -1,0 +1,393 @@
+[gd_scene format=3 uid="uid://dklb3ntq0hivg"]
+
+[ext_resource type="Texture2D" uid="uid://bghn5xwo51hp4" path="res://Assets/Sprites/Backgrounds/BooMenuBG.png" id="1_1x65h"]
+[ext_resource type="Script" uid="uid://dywny7k0hjyaa" path="res://Scripts/Classes/Main.gd" id="2_a6s6g"]
+[ext_resource type="Texture2D" uid="uid://3ai0ggxah360" path="res://Assets/Sprites/UI/MenuBorder.png" id="3_ojm4p"]
+[ext_resource type="FontFile" uid="uid://ce57p570dxaal" path="res://Assets/Sprites/UI/Font.ttf" id="4_sjwcc"]
+[ext_resource type="Texture2D" uid="uid://cqlimpqa5dqcw" path="res://Assets/Sprites/Backgrounds/Skies/AutumnSkyLL.png" id="5_7h4s0"]
+[ext_resource type="Texture2D" uid="uid://q4kb1lc8kbnb" path="res://Assets/Sprites/Backgrounds/Hills/AutumnLL.png" id="6_quxrg"]
+[ext_resource type="Texture2D" uid="uid://cbha2l6hg1kfo" path="res://Assets/Sprites/UI/EditorGrid.png" id="7_jd73b"]
+[ext_resource type="Script" uid="uid://c6yf6ub22qsyk" path="res://Scripts/UI/VersionLabel.gd" id="8_rpkj2"]
+[ext_resource type="StyleBox" uid="uid://btw30ed0dg4bt" path="res://Resources/UI/Tab.tres" id="9_ovtwd"]
+[ext_resource type="StyleBox" uid="uid://dlbdmqmnl30sq" path="res://Resources/UI/PanelSelected.tres" id="10_bmw4p"]
+[ext_resource type="StyleBox" uid="uid://dym50k6bgpd2" path="res://Resources/UI/TabSelected.tres" id="11_1v7vg"]
+[ext_resource type="PackedScene" uid="uid://dmsrkk235xnh1" path="res://Scenes/Windows/Objects/CreateObject.tscn" id="12_6ymwk"]
+[ext_resource type="PackedScene" uid="uid://j7j5tp2shhcb" path="res://Scenes/Windows/Objects/ExportObject.tscn" id="13_jbdhm"]
+[ext_resource type="FontFile" uid="uid://cltssxd7tprye" path="res://Assets/Sprites/UI/ComicSans.ttf" id="14_echhm"]
+[ext_resource type="PackedScene" uid="uid://baliekbp7u44h" path="res://Scenes/Windows/Errors/VersionWarning.tscn" id="15_5k5dh"]
+[ext_resource type="PackedScene" uid="uid://djimdxaqfm7ek" path="res://Scenes/Windows/Errors/InvalidSourceError.tscn" id="16_781sf"]
+[ext_resource type="PackedScene" uid="uid://cb2biot016mcs" path="res://Scenes/Windows/Errors/ObjectFileError.tscn" id="17_ojm4p"]
+[ext_resource type="PackedScene" uid="uid://doyybejwn5ino" path="res://Scenes/Windows/Errors/ZipExportError.tscn" id="18_sjwcc"]
+[ext_resource type="PackedScene" uid="uid://jqn1b65m50v0" path="res://Scenes/Windows/Errors/EmptyObjectsFolderWarning.tscn" id="19_sjwcc"]
+[ext_resource type="PackedScene" uid="uid://b7a2ts0q50kf7" path="res://Scenes/Windows/Errors/SceneMissingError.tscn" id="20_7h4s0"]
+
+[sub_resource type="Shader" id="Shader_swtfk"]
+code = "shader_type canvas_item;
+
+uniform vec2 motion = vec2(0.0);
+uniform float scale = 1.0;
+uniform vec2 offset = vec2(0.0);
+
+void vertex(){
+	UV = (VERTEX + offset + TIME * motion) * TEXTURE_PIXEL_SIZE * (1.0/scale);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o3jx3"]
+shader = SubResource("Shader_swtfk")
+shader_parameter/motion = Vector2(-8, -8)
+shader_parameter/scale = 1.0
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="Shader" id="Shader_sx6jp"]
+code = "shader_type canvas_item;
+
+uniform vec2 motion = vec2(0.0);
+uniform float scale = 1.0;
+uniform vec2 offset = vec2(0.0);
+
+void vertex(){
+	UV = (VERTEX + offset + TIME * motion) * TEXTURE_PIXEL_SIZE * (1.0/scale);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lkoep"]
+shader = SubResource("Shader_sx6jp")
+shader_parameter/motion = Vector2(4, 0)
+shader_parameter/scale = 1.0
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rcjco"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_swtfk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3jx3"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_17mpa"]
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_ydld0"]
+default_font = ExtResource("14_echhm")
+
+[node name="MainApplication" type="TextureRect" unique_id=114418790]
+material = SubResource("ShaderMaterial_o3jx3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1x65h")
+stretch_mode = 1
+script = ExtResource("2_a6s6g")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=971703588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ojm4p")
+region_rect = Rect2(32, 32, 32, 32)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" unique_id=782532539]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="NinePatchRect/MarginContainer" unique_id=533589228]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="NinePatchRect/MarginContainer/VBoxContainer2" unique_id=353511345]
+custom_minimum_size = Vector2(592, 104)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer2/Control" unique_id=1556696317]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("4_sjwcc")
+theme_override_font_sizes/font_size = 24
+text = "LEVEL EDITOR: 
+ENTITIES MODDING API TOOL"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Sky" type="TextureRect" parent="NinePatchRect/MarginContainer/VBoxContainer2/Control/Title" unique_id=2085631443]
+material = SubResource("ShaderMaterial_lkoep")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_7h4s0")
+expand_mode = 2
+stretch_mode = 1
+
+[node name="Hills" type="TextureRect" parent="NinePatchRect/MarginContainer/VBoxContainer2/Control/Title" unique_id=738265871]
+material = SubResource("ShaderMaterial_lkoep")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -394.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_quxrg")
+stretch_mode = 1
+
+[node name="Grid" type="TextureRect" parent="NinePatchRect/MarginContainer/VBoxContainer2/Control/Title" unique_id=16391314]
+material = SubResource("ShaderMaterial_lkoep")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_jd73b")
+expand_mode = 2
+stretch_mode = 1
+
+[node name="Version" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer2" unique_id=334171389]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "Looking for current game version."
+horizontal_alignment = 1
+uppercase = true
+script = ExtResource("8_rpkj2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer/VBoxContainer2" unique_id=575747299]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="SourceCode" type="HBoxContainer" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1049205577]
+layout_mode = 2
+alignment = 1
+
+[node name="SourcePath" type="LineEdit" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode" unique_id=70940839]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rcjco")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_swtfk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3jx3")
+editable = false
+
+[node name="HSeparator" type="HSeparator" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode/SourcePath" unique_id=1722771773]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_17mpa")
+
+[node name="Source" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode" unique_id=1338404531]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "SELECT SMB1R SOURCE CODE..."
+
+[node name="OpenSource" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode" unique_id=396551675]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "OPEN FOLDER"
+
+[node name="Label4" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1132615058]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Object creation"
+horizontal_alignment = 1
+vertical_alignment = 2
+uppercase = true
+
+[node name="HSeparator2" type="HSeparator" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Label4" unique_id=37120568]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_17mpa")
+
+[node name="Create" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1047766122]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "CREATE NEW OBJECT"
+
+[node name="Label3" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=141164963]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Object exporting"
+horizontal_alignment = 1
+vertical_alignment = 2
+uppercase = true
+
+[node name="HSeparator2" type="HSeparator" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Label3" unique_id=1381617264]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_17mpa")
+
+[node name="SourceCode2" type="HBoxContainer" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1002639924]
+layout_mode = 2
+alignment = 1
+
+[node name="ExportPath" type="LineEdit" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode2" unique_id=824409319]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rcjco")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_swtfk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3jx3")
+editable = false
+
+[node name="HSeparator" type="HSeparator" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode2/ExportPath" unique_id=789960257]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_17mpa")
+
+[node name="Export" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode2" unique_id=771269538]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "SELECT EXPORT FOLDER..."
+
+[node name="OpenExport" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode2" unique_id=179711438]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "OPEN FOLDER"
+
+[node name="ExportSingle" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=324725330]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "EXPORT AN OBJECT"
+
+[node name="ExportAll" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=717655937]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("9_ovtwd")
+theme_override_styles/pressed = ExtResource("10_bmw4p")
+theme_override_styles/hover = ExtResource("11_1v7vg")
+text = "EXPORT ALL OBJECTS IN FOLDER"
+
+[node name="Info" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer2" unique_id=556771630]
+layout_mode = 2
+text = "This tool and the Level Editor: Entities Modding API Mod By DawnLR!
+Super Mario Bros. Remastered and Assets by JoeMama and the SMB1R staff team!
+Mod Tool and Mod Loader by the GodotModding!"
+horizontal_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="CreateObject" parent="." unique_id=1229058102 instance=ExtResource("12_6ymwk")]
+visible = false
+
+[node name="ExportSingleObject" parent="." unique_id=505653278 instance=ExtResource("13_jbdhm")]
+visible = false
+
+[node name="FileDialogs" type="Node" parent="." unique_id=318952340]
+
+[node name="SourceCodeFileDialog" type="FileDialog" parent="FileDialogs" unique_id=1075463664]
+oversampling_override = 1.0
+title = "Open a Directory"
+position = Vector2i(0, 36)
+size = Vector2i(764, 360)
+theme = SubResource("Theme_ydld0")
+file_mode = 2
+display_mode = 1
+access = 2
+
+[node name="ExportPathFileDialog" type="FileDialog" parent="FileDialogs" unique_id=414996150]
+oversampling_override = 1.0
+title = "Open a Directory"
+size = Vector2i(764, 360)
+theme = SubResource("Theme_ydld0")
+file_mode = 2
+display_mode = 1
+access = 2
+
+[node name="Errors" type="Node" parent="." unique_id=1357609502]
+
+[node name="SourceWarning" parent="Errors" unique_id=1101552769 instance=ExtResource("15_5k5dh")]
+unique_name_in_owner = true
+visible = false
+
+[node name="SourceError" parent="Errors" unique_id=1817585674 instance=ExtResource("16_781sf")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ObjectFileError" parent="Errors" unique_id=462180217 instance=ExtResource("17_ojm4p")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ZipExportError" parent="Errors" unique_id=655530224 instance=ExtResource("18_sjwcc")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ObjectsFolderWarning" parent="Errors" unique_id=662966881 instance=ExtResource("19_sjwcc")]
+unique_name_in_owner = true
+visible = false
+
+[node name="SceneMissingError" parent="Errors" unique_id=722247449 instance=ExtResource("20_7h4s0")]
+unique_name_in_owner = true
+visible = false
+
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode/Source" to="FileDialogs/SourceCodeFileDialog" method="popup_centered"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode/OpenSource" to="." method="open_source_folder"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/Create" to="." method="create_new_object_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode2/Export" to="FileDialogs/ExportPathFileDialog" method="popup_file_dialog"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/SourceCode2/OpenExport" to="." method="open_export_folder"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/ExportSingle" to="." method="on_single_export_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer2/VBoxContainer/ExportAll" to="." method="export_all_selected"]
+[connection signal="dir_selected" from="ExportSingleObject" to="." method="export_selected"]
+[connection signal="dir_selected" from="FileDialogs/SourceCodeFileDialog" to="." method="on_source_code_selected"]
+[connection signal="dir_selected" from="FileDialogs/ExportPathFileDialog" to="." method="on_export_path_selected"]

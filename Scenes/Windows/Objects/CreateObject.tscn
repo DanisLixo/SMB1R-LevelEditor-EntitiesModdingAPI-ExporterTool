@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://dmsrkk235xnh1"]
+
+[ext_resource type="Script" uid="uid://4h7kdlggosb8" path="res://Scripts/Classes/ObjectRelated/Windows/CreateObject.gd" id="1_6hw6w"]
+[ext_resource type="StyleBox" uid="uid://comkghpj0djcl" path="res://Resources/UI/Panel.tres" id="1_7a04g"]
+[ext_resource type="PackedScene" uid="uid://icwo58h0rdb5" path="res://Scenes/ModTool/input_string.tscn" id="3_cn6ed"]
+[ext_resource type="FontFile" uid="uid://cltssxd7tprye" path="res://Assets/Sprites/UI/ComicSans.ttf" id="4_iwyc7"]
+[ext_resource type="PackedScene" uid="uid://c8g55e0506b3j" path="res://Scenes/ModTool/input_string_multiline.tscn" id="5_koy5b"]
+[ext_resource type="PackedScene" uid="uid://dyunxqcmy4esi" path="res://Scenes/ModTool/input_options.tscn" id="6_koy5b"]
+
+[sub_resource type="Theme" id="Theme_koy5b"]
+default_font = ExtResource("4_iwyc7")
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wowbr"]
+color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_y5yvc"]
+default_font = ExtResource("4_iwyc7")
+
+[sub_resource type="Theme" id="Theme_iwyc7"]
+default_font = ExtResource("4_iwyc7")
+
+[node name="CreateObject" type="Window" unique_id=1229058102]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(512, 512)
+theme = SubResource("Theme_koy5b")
+script = ExtResource("1_6hw6w")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2002300592]
+texture_filter = 1
+texture_repeat = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("1_7a04g")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=158395571]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Settings" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=135117940]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/Settings" unique_id=205590064]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/Settings/VBox" unique_id=1260431088]
+layout_mode = 2
+text = "Object Properties"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/Settings/VBox/Label" unique_id=870251151]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_wowbr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/Settings/VBox" unique_id=1200790796]
+layout_mode = 2
+
+[node name="Name" parent="PanelContainer/MarginContainer/Settings/VBox/VBoxContainer" unique_id=1896249046 instance=ExtResource("3_cn6ed")]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_y5yvc")
+input_text = "Example Object"
+input_placeholder = "Object Name"
+is_required = true
+label_text = "Object Name"
+
+[node name="Warning" type="Label" parent="PanelContainer/MarginContainer/Settings/VBox/VBoxContainer" unique_id=1744892553]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Name already being used."
+horizontal_alignment = 2
+
+[node name="Group" parent="PanelContainer/MarginContainer/Settings/VBox" unique_id=381275342 instance=ExtResource("3_cn6ed")]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_y5yvc")
+input_placeholder = "Empty = no group"
+label_text = "Object Group"
+
+[node name="Description" parent="PanelContainer/MarginContainer/Settings/VBox" unique_id=1265139394 instance=ExtResource("5_koy5b")]
+unique_name_in_owner = true
+layout_mode = 2
+input_text = "Example Description. Hi!"
+input_placeholder = "Object Description"
+label_text = "Object Description"
+
+[node name="Type" parent="PanelContainer/MarginContainer/Settings/VBox" unique_id=1188135551 instance=ExtResource("6_koy5b")]
+unique_name_in_owner = true
+layout_mode = 2
+input_options = Array[String](["Entity"])
+key = "Entity"
+label_text = "Object Type"
+
+[node name="Buttons" type="PanelContainer" parent="PanelContainer/MarginContainer/Settings" unique_id=698047632]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/MarginContainer/Settings/Buttons" unique_id=2017584091]
+layout_mode = 2
+
+[node name="Create" type="Button" parent="PanelContainer/MarginContainer/Settings/Buttons/VBox" unique_id=1511337569]
+layout_mode = 2
+theme = SubResource("Theme_iwyc7")
+text = "Create"
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/Settings" unique_id=2098075444]
+layout_mode = 2
+text = "After Creating"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/Settings/Label2" unique_id=1041725767]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_wowbr")
+
+[node name="ObjectFolder" type="CheckBox" parent="PanelContainer/MarginContainer/Settings" unique_id=579726503]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Open object folder"
+
+[connection signal="close_requested" from="." to="." method="hide"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/Settings/VBox/VBoxContainer/Name" to="." method="name_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/Settings/VBox/Group" to="." method="name_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/Settings/VBox/Description" to="." method="name_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/Settings/VBox/Type" to="." method="name_changed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/Settings/Buttons/VBox/Create" to="." method="add_object"]
